@@ -17,3 +17,9 @@ $ conda create -n rag-app python=3.8
 3) Activate the environment using following command:
 ```bash
 $ conda activate rag-app
+```
+
+### (optional) Setup you command line interface for better readability
+```bash
+export PS1="\[\033[01;32m\]\u@\h:\w\n\[\033[00m\]\$"
+```
