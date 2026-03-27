@@ -25,7 +25,7 @@ async def upload_file(request:Request, # --> contain the app in the main file
                       file : UploadFile,
                       app_settings : Settings = Depends(get_settings)):
     
-    project_model = ProjectModel(
+    project_model = await ProjectModel.create_instance(
         db_client=request.app.db_client
     )
 
@@ -74,7 +74,7 @@ async def process_endpoint(request:Request,project_id: str , process_request: Pr
     overlap_size=process_request.overlap_size
     do_reset=process_request.do_reset
 
-    project_model = ProjectModel(
+    project_model = await ProjectModel.create_instance(
         db_client=request.app.db_client
     )
     project = await project_model.get_project_or_create_one(
@@ -109,7 +109,7 @@ async def process_endpoint(request:Request,project_id: str , process_request: Pr
         for i , chunk in enumerate(file_chunks)
     ]
 
-    chunk_model = ChunkModel(
+    chunk_model =await ChunkModel.create_instance(
         db_client=request.app.db_client
     )
 
@@ -117,7 +117,7 @@ async def process_endpoint(request:Request,project_id: str , process_request: Pr
         _ = await chunk_model.delete_chunks_by_project_id(
             project_id=project.id
         )
-        entered_if_statment = "sucess entering"
+
 
     
     no_records = await chunk_model.insert_many_chunks(chunks=file_chunks_records)
@@ -125,7 +125,6 @@ async def process_endpoint(request:Request,project_id: str , process_request: Pr
         content={
             "signal":ResponseSignal.PROCESSING_SUCCESS.value,
             "inserted_chunks":no_records,
-            "if":entered_if_statment
         }
     )
 

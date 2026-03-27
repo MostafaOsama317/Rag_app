@@ -12,3 +12,15 @@ class DataChunk(BaseModel):
     
     class Config:
         arbitrary_types_allowed=True
+
+    @classmethod
+    def get_indexes(cls): # --> it takes key , name , unique
+        return[
+            {
+                "key":[
+                    ("chunk_project_id" , 1 ) # 1 referes to ACEN 
+                ],
+                "name":"chunk_project_id_index_1",
+                "unique": False
+            }
+        ]

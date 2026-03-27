@@ -2,6 +2,8 @@ from pydantic import BaseModel , Field, field_validator
 from typing import Optional
 from bson.objectid import ObjectId
 
+# project id 
+
 class Project(BaseModel):
     id : Optional[ObjectId] = Field(None , alias="_id")
     project_id : str = Field(..., min_length=1)
@@ -15,4 +17,18 @@ class Project(BaseModel):
     
     class Config:
         arbitrary_types_allowed=True
+
+    
+    @classmethod
+    def get_indexes(cls): # --> it takes key , name , unique
+        return[
+            {
+                "key":[
+                    ("project_id" , 1 ) # 1 referes to ACEN 
+                ],
+                "name":"project_id_index_1",
+                "unique": True
+            }
+        ]
+    
 
