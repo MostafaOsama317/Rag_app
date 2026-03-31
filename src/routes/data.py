@@ -10,7 +10,9 @@ from models import ResponseSignal
 from .schemes.data import ProcessRequest
 from models.ProjectModel import ProjectModel
 from models.ChunkModel import ChunkModel
-from models.db_schemes import DataChunk
+from models.AssetModel import AssetModel
+from models.db_schemes import DataChunk, Asset
+from models.enums.AssetTyprEnum import AssetTyprEnum
 
 
 logger = logging.getLogger("uvicorn.error")
@@ -59,11 +61,25 @@ async def upload_file(request:Request, # --> contain the app in the main file
                 "signal":ResponseSignal.FILE_UPLOAD_FAILED.value,
             }
         )
+    
+    # store the assets into the database
+    asset_model = await AssetModel.create_instance(
+        db_client=request.app.db_client
+    )
+
+    asset_resource = Asset(
+        asset_project_id = project.id,
+        asset_type=AssetTyprEnum.FILE.value ,
+        asset_name = file_id,
+        asset_size = os.path.getsize(file_path)
+    )
+
+    asset_record = await asset_model.create_asset(asset = asset_resource)
 
     return JSONResponse(
         content={
             "signal":ResponseSignal.FILE_UPLOADED_SUCCESS.value,
-            "file_id": file_id,
+            "file_id": str(asset_record.id),
         }
     )
 
