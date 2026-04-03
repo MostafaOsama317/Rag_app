@@ -198,8 +198,6 @@ async def process_endpoint(request:Request,project_id: str , process_request: Pr
             "signal":ResponseSignal.PROCESSING_SUCCESS.value,
             "inserted_chunks":no_records,
             "processed_files":no_files,
-            # "file_content":str(file_content),
-            # "project_files_ids":str(project_files_ids)
         }
     )
 
