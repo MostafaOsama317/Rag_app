@@ -8,4 +8,5 @@ class ResponseSignal(Enum):
     FILE_UPLOAD_FAILED = "File upload failed"
     PROCESSING_FAILED= "processing failed"
     PROCESSING_SUCCESS= "processing success"
-    
+    NO_FILES_ERROR = "no_found_files"
+    FILE_ID_ERROR = "no_file_found_with_this_id"
