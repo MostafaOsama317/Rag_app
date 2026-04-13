@@ -50,7 +50,7 @@ class OpenAIProvider(LLMInterface):
         chat_history.append(
             self.construct_prompt(prompt=prompt , role=OpenAIEnums.USER.value)
         )
-        response = self.client.chat.completions.create(
+        response = self.client.responses.create(
             model=self.generation_model_id,
             messages=chat_history,
             max_tokens=max_output_token,
